@@ -2,6 +2,17 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 export default function Contact() {
+  const [name, setName] = React.useState('');
+  const [email, setEmail] = React.useState('');
+  const [message, setMessage] = React.useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent("New Project Inquiry from " + (name || 'Website Visitor'));
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nProject Details:\n${message}`);
+    window.location.href = `mailto:abhimanyuacharya69@gmail.com?subject=${subject}&body=${body}`;
+  };
+
   return (
     <section id="contact" className="py-24 px-6 max-w-4xl mx-auto relative min-h-[80vh] flex flex-col justify-center mb-20">
       
@@ -23,7 +34,7 @@ export default function Contact() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
         className="surface-soft p-8 md:p-12"
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={handleSubmit}
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
           <div className="space-y-2 group">
@@ -32,6 +43,8 @@ export default function Contact() {
               type="text" 
               className="w-full bg-dark-900/50 border border-white/5 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-blue/50 focus:bg-dark-900 shadow-inner-dark transition-all duration-300"
               placeholder="John Doe"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
             />
           </div>
           <div className="space-y-2 group">
@@ -40,6 +53,8 @@ export default function Contact() {
               type="email" 
               className="w-full bg-dark-900/50 border border-white/5 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-blue/50 focus:bg-dark-900 shadow-inner-dark transition-all duration-300"
               placeholder="john@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
         </div>
@@ -50,10 +65,12 @@ export default function Contact() {
             rows="4"
             className="w-full bg-dark-900/50 border border-white/5 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-blue/50 focus:bg-dark-900 shadow-inner-dark transition-all duration-300 resize-none"
             placeholder="Tell me about the vision..."
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
           ></textarea>
         </div>
 
-        <button className="btn-skeuo w-full py-4 text-sm tracking-widest uppercase flex items-center justify-center gap-2 group">
+        <button type="submit" className="btn-skeuo w-full py-4 text-sm tracking-widest uppercase flex items-center justify-center gap-2 group">
           <span>Transmit Message</span>
           <div className="w-2 h-2 rounded-full bg-accent-neon group-hover:animate-pulse" />
         </button>

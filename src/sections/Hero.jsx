@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function Hero() {
@@ -15,6 +15,14 @@ export default function Hero() {
   const blurText = useTransform(scrollYProgress, [0, 0.5], ["blur(0px)", "blur(12px)"]);
   // Floating text pills for visual flair
   const techPills = ['React', 'Three.js', 'Framer', 'Tailwind', 'Node.js'];
+
+  const [radius, setRadius] = useState(160);
+  useEffect(() => {
+    const handleResize = () => setRadius(window.innerWidth < 768 ? 120 : 160);
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <section 
@@ -106,7 +114,6 @@ export default function Hero() {
           {techPills.map((tech, i) => {
             // Distribute them in a circle around the center
             const angle = (i / techPills.length) * Math.PI * 2;
-            const radius = 160;
             const x = Math.cos(angle) * radius;
             const y = Math.sin(angle) * radius;
             

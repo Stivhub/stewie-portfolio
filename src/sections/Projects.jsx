@@ -86,7 +86,7 @@ export default function Projects() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/80"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/80 overflow-y-auto"
             onClick={() => setSelectedId(null)}
           >
             <motion.div
@@ -94,7 +94,7 @@ export default function Projects() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="surface-soft w-full max-w-3xl overflow-hidden relative cursor-default will-change-transform"
+              className="surface-soft w-full max-w-3xl relative cursor-default will-change-transform my-auto overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className={`absolute top-0 left-0 w-full h-2 bg-gradient-to-r ${selectedProject.color}`} />

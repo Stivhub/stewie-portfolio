@@ -9,9 +9,9 @@ export default function Navigation() {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-6 left-1/2 -translate-x-1/2 z-40"
+      className="fixed top-6 left-1/2 -translate-x-1/2 z-40 w-[calc(100vw-2rem)] md:w-auto"
     >
-      <div className="surface-soft backdrop-blur-md px-8 py-3 flex items-center gap-8">
+      <div className="surface-soft backdrop-blur-md px-4 md:px-8 py-3 flex items-center justify-between md:justify-center gap-4 md:gap-8">
         <div className="text-xl font-bold tracking-tighter text-white mr-4">
           STEWIE<span className="text-accent-neon">.</span>
         </div>

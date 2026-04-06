@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 export default function About() {
   return (
     <section id="about" className="py-24 px-6 max-w-5xl mx-auto relative">
-      <div className="surface-soft p-10 md:p-20 border-l border-t border-white/10 relative overflow-hidden">
+      <div className="surface-soft p-8 md:p-20 border-l border-t border-white/10 relative overflow-hidden">
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-accent-violet/10 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent-blue/5 rounded-full blur-[100px] pointer-events-none" />
